@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Pruebablazor")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e0b8aef2acd7d66ab1078f156a3cf4fb151617d2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c249ddb860ee98fa916b33eaf73f89f9fc8cb31a")]
 [assembly: System.Reflection.AssemblyProductAttribute("Pruebablazor")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Pruebablazor")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

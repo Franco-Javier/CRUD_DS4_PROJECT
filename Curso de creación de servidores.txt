@@ -1,0 +1,558 @@
+Curso de creación de VPS (dentro de una maquina virtual escalable a una maquina física) 172.29.68.209 Home1ab1
+
+Herramientas de uso: (para el curso "el procedimiento puede variar según la distribución de Linux q se escoja sin embargo el proceso es similar")
+-- imagen del iso Ubuntu Server 2.4.04
+-- virtual box de la versión 6 en adelante,
+-- virtual box extensión pack (de acuerdo a tu versión de virtualbox)
+-- joomla¡
+-- antigraviti
+-- FileZila
+-- WordPress
+-- algún programa para el manejo ftp
+
+requerimientos minimos en tu ordenador: 
+-- memoria ram 8GB
+-- procesador de 4 núcleos
+-- 254 GB de almacenamiento
+ 
+paso 1 crear la maquina ritual
+requerimientos de la VM:
+-- 4096 Mb de ram
+-- 2 nucleos de procesador (activar el NX)
+-- 45 gb de almacenamiento 
+-- 2 adaptadores de red 1 en NAT y el otro en adaptador solo anfitrión con modo de promiscuidad permitir todo.
+
+paso 2 insertar la imagen iso en la maquina y pasar el proceso de instalación del SO
+notas a tomar en cuenta para la instalación de esta versión:
+-- desactivar el proceso de desatendido
+--el hard disk file tipe and format elegir VHD
+-- la en el apartado de red de virtual cambiar la IP para que no sea por defecto, deshabilitar el servidor DHCP
+una vez instalado el SO quitar el disco de la VM 
+
+paso 3 configuración de mi ordenador (VM)
+-- iniciar sesión en tu ordenador 
+-- actualizar repositorios utilizando : sudo apt update
+   luego : sudo apt upgrade
+   seguir las indicaciones en las preguntas 
+
+-- instalar nano utilizando
+   sudo apt install nano
+
+-- acceder a la carpeta para configurar mi red 
+   ip add (muestra todas las redes disponibles)
+   cd /etc/netplan
+   ls
+   sudo nano 50-cloud-init.yaml (añadir la ip a mi segunda red utilizando nano añadiendo lo siguiente :)
+   enp0s8 (nombre de mi red)
+     dhcp4: false
+     addresses:
+       - 192.168.1.11/24
+   y presionar 
+   ctrl+o
+   enter
+   ctrl+x
+   sudo netplan apply
+   Comprobar utilizando ping en powershell 
+
+-- instalar apache 2 utilizando:
+   sudo apt install apache2
+
+-- Comprobar la instalación de apache2 
+   entra en tu buscador de internet (chorme, Edge, mozila, etc)
+   ingresa en la barra de búsqueda el ip configurado en la maquina virtual (192.168.56.10) 
+   debe salir la pagina por defecto de apache2
+
+-- instalar php utilizando:
+   sudo apt install php 
+   comprobar usando:
+   php -v
+   
+-- instalar la librería de apache para php
+   sudo apt install libapache2-mod-php
+
+   reiniciar apache:
+   sudo systemctl restart apache2
+
+   comprueba q apache este funcionando:
+   sudo systemctl status apache2
+
+   iniciar apache:
+   sudo systemctl start apache2
+   
+   iniciar automáticamente apache
+   sudo systemctl enable apache2
+
+-- instalar las extenciones habituales
+   sudo apt install php libapache2-mod-php php-mysql php-cli php-curl php-mbstring php-xml php-zip php-gd php-intl -y
+
+-- probar php creando un archivo sencillo 
+   sudo nano /var/www/html/info.php
+   
+   dentro de nano escribe 
+   <?php
+   phpinfo();
+   ?>
+
+	Alerta de seguridad con info.php:
+	El archivo /var/www/html/info.php es excelente para probar PHP, pero debes eliminarlo tras la prueba 
+	(sudo rm /var/www/html/info.php). 
+	Dejarlo público en un servidor real revela versiones exactas de módulos, rutas de archivos y variables de entorno a atacantes 	externos.
+
+-- instalación de cockpit
+   sudo apt install cockpit
+   
+   reiniciar cockpit:
+   sudo systemctl restart cockpit.socket
+
+   comprueba q cockpit este funcionando:
+   sudo systemctl status cockpit.socket
+
+   iniciar cockpit:
+   sudo systemctl start cockpit.socket
+   
+   iniciar automáticamente cockpit
+   sudo systemctl enable cockpit.socket
+
+   verificar el puerto
+   sudo ss -tlnp | grep 9090
+
+   entrar en la pagina he iniciar sesión (usuario y conraseña del servidor)
+   192.168.56.10:9090
+
+-- instalar MySQL server
+   sudo apt install mysql-server
+
+-- instalar MySQL cliente
+   sudo apt install mysql-client
+
+-- instalar phpmyadmin
+   sudo apt install phpmyadmin
+   sudo mysql
+   CREATE USER 'admin'@'localhost' IDENTIFIED BY 'TuPassword123!';  (joseph Joseph 10*)
+   GRANT ALL PRIVILEGES ON *.* TO 'admin'@'localhost' WITH GRANT OPTION;
+   FLUSH PRIVILEGES;
+   EXIT;
+
+	⚠️ Instalación interactiva de phpMyAdmin: Al ejecutar sudo apt install phpmyadmin, el instalador despliega pantallas azules 	interactivas de debconf:
+	Pregunta qué servidor web configurar (hay que marcar [X] apache2 presionando la barra espaciadora antes de Enter).
+	Pregunta si configurar la base de datos con dbconfig-common (elegir Sí). Si el alumno no sabe esto, phpMyAdmin se instalará sin 	vincularse a Apache y dará error 404.
+
+	sudo mysql_secure_installation
+	Este comando es el estándar de la industria para deshabilitar logins anónimos y restringir el acceso remoto de root.
+
+-- instalación de ssh
+   sudo apt install openssh-server
+
+   reiniciar ssh:
+   sudo systemctl restart ssh
+
+   comprueba q ssh este funcionando:
+   sudo systemctl status ssh
+
+   iniciar ssh:
+   sudo systemctl start ssh
+   
+   iniciar automáticamente ssh
+   sudo systemctl enable ssh
+
+paso 2: configurar Datos importantes de MySQL y phpmyadmin
+-- asignar contraseña a root: 
+   ALTER USER 'root'@'localhost' IDENTIFIED BY 'TuContraseñaSegura'; (contrsaeña user joseph)
+   FLUSH PRIVILEGES;
+
+-- ver demas usuarios de phpmyadmin:
+   SELECT User, Host FROM mysql.user;
+   GRANT ALL PRIVILEGES ON *.* TO 'usuario'@'localhost' WITH GRANT OPTION;
+   FLUSH PRIVILEGES;
+
+
+paso 3 creación de accesos www-data para mi usuario del sistema.
+-- saber mi usuario: 
+   whoami
+
+-- agregar el usaurio al grupo: 
+   sudo usermod -aG www-data tu_usuario
+
+-- para confirmar: 
+   groups tu_usuario
+
+-- para agregar el grupo www-data para elevar privilegios:
+   sudo chown -R root:www-data /var/www/html
+   sudo chmod -R 775 /var/www/html
+
+	⚠️ Una recomendación
+
+	Para un laboratorio, 775 está bien para practicar. En un servidor real, no siempre es recomendable aplicar chmod -R 775 	indiscriminadamente, porque los archivos y directorios no necesariamente deberían tener los mismos permisos.
+
+	Si estás siguiendo una práctica de Ubuntu Server + Apache + PHP + MySQL + phpMyAdmin + SSH + Cockpit, esta configuración tiene 	sentido para permitirte administrar el contenido de /var/www/html cómodamente.
+
+	⚠️ Significado de parámetros en comandos Linux utilizados.
+	
+	-R (opción recursiva): En comandos como chown o chmod, significa que la acción se aplicará a la carpeta indicada y a todos sus 	subdirectorios y archivos.
+
+	-chmod: Comando que cambia permisos de archivos y directorios en Linux. Se usa para definir quién puede leer, escribir o ejecutar.
+
+	-chown: Comando que cambia el propietario y/o grupo de un archivo o carpeta.
+		  Ejemplo: sudo chown root:www-data archivo.txt - El propietario será root y el grupo será www-data.
+
+	-775 (modo de permisos)
+	Es un valor en octal que define permisos:
+	7 = lectura (r), escritura (w), ejecución (x).
+	5 = lectura (r) y ejecución (x), sin escritura.
+
+	En 775: Esto significa que el propietario y el grupo pueden modificar, pero los demás solo pueden leer y ejecutar.
+	Propietario → rwx (lectura, escritura, ejecución).
+	Grupo → rwx (lectura, escritura, ejecución).
+	Otros → r-x (solo lectura y ejecución, sin escritura).
+
+	La mejor práctica para servidores web en producción:
+	
+	# 1. Asignar el propietario al usuario local y el grupo al servidor web
+	sudo chown -R $USER:www-data /var/www/html
+	# 2. Solo los directorios a 775 (lectura, escritura y navegación)
+	sudo find /var/www/html -type d -exec chmod 775 {} \;
+	# 3. Solo los archivos a 664 (lectura y escritura, NUNCA ejecución)
+	sudo find /var/www/html -type f -exec chmod 664 {} \;
+	# 4. Activar el bit SGID para que los archivos nuevos hereden el grupo www-data automáticamente
+	sudo chmod g+s /var/www/html
+  		
+
+paso 4: Ejercicio: Configuración de MySQL y visibilidad del puerto 3306 usando la Ruta del archivo de configuración: /etc/mysql/mysql.conf.d/mysqld.cnf
+
+Indicaciones:
+
+-- Abrir el archivo de configuración: 
+   sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf
+
+-- Localizar la línea: 
+   bind-address = 127.0.0.1
+
+	⚠️ Explicación:
+	- Con 127.0.0.1 → MySQL solo escucha en localhost.
+	- El puerto 3306 está activo, pero solo accesible desde el mismo servidor.
+	- Por eso nmap desde otra máquina no lo detecta.
+	- Es la configuración por defecto y más segura.
+	Si se cambia a: bind-address = 0.0.0.0
+	- MySQL escuchará en todas las interfaces de red.
+	- El puerto 3306 será visible en nmap desde otras máquinas.
+	- Requiere abrir el puerto en el firewall (se verá en el día 4).
+	Reiniciar el servicio después de cualquier cambio: sudo systemctl restart mysql
+	Verificar con: sudo ss -tuln | grep 3306
+	Notas de seguridad:
+		- Mantener 127.0.0.1 es lo recomendado para entornos de práctica.
+		- Solo usar 0.0.0.0 si se necesita acceso remoto controlado.
+		- El firewall y reglas de acceso se verán en el día 4 (seguridad).
+
+	En un servidor real en producción, NUNCA debes poner 0.0.0.0 en el puerto 3306.
+	Para gestionar MySQL remotamente desde tu PC (con programas como DBeaver, MySQL Workbench o HeidiSQL), la forma segura es dejar 	127.0.0.1 y conectarse mediante un Túnel SSH (que pasa a través del puerto 22 que ya instalaste).
+------------------------------------------------------------------------------------------------------------------------------------------
+
+Para el uso de FileZila, WordPress y 
+
+1. Despliegue de los CMS prometidos (WordPress y Joomla)
+
+	Dado que los incluiste en la lista de materiales, debes incluir al menos uno de los dos como proyecto final práctico:
+	Creación de la base de datos y usuario dedicado en MySQL:
+
+	CREATE DATABASE wordpress_db DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci;
+	CREATE USER 'wp_user'@'localhost' IDENTIFIED BY 'PasswordFuerteSegura!';
+	GRANT ALL ON wordpress_db.* TO 'wp_user'@'localhost';
+	FLUSH PRIVILEGES;
+
+	Descarga de WordPress oficial vía terminal con wget o curl:
+
+	cd /tmp && curl -O https://wordpress.org/latest.tar.gz
+	tar xzvf latest.tar.gz
+	sudo cp -a /tmp/wordpress/. /var/www/html/WordPress
+
+	Habilitar el módulo de reescritura de Apache para enlaces permanentes:
+
+	sudo a2enmod rewrite
+	sudo systemctl restart apache2
+
+2. Uso real de FileZilla con SFTP (Sin instalar FTP inseguro)
+
+	En tus herramientas mencionas FileZilla y programas de manejo FTP:
+	No instales un servidor FTP tradicional (como vsftpd): transmite contraseñas y datos en texto plano sin cifrar.
+	Enseña a usar SFTP: Como ya instalaste openssh-server, el alumno ya tiene un servidor SFTP seguro activo en el puerto 22.
+	Enseña cómo configurar FileZilla:
+	Protocolo: SFTP - SSH File Transfer Protocol.
+	Host: 192.168.56.10 (o la IP de la VM).
+	Puerto: 22.
+	Usuario y Contraseña: Las de su usuario de Linux.
+
+3. Virtual Hosts en Apache (Múltiples Sitios Web)
+
+	En lugar de tirar todo en /var/www/html/, un VPS real aloja múltiples dominios.
+	Explicar la creación de archivos de configuración en /etc/apache2/sites-available/misitio.conf.
+	Comandos esenciales: a2ensite misitio.conf y a2dissite 000-default.conf.
+
+4. Simulación de Dominios Locales (Archivo hosts de Windows)
+
+	Para no tener que entrar siempre por la IP numérica (http://192.168.56.10):
+	Enseñar a editar en Windows el archivo C:\Windows\System32\drivers\etc\hosts añadiendo:
+	192.168.56.10   miservidor.local www.miservidor.local
+	Así se puede escribir en el navegador http://miservidor.local y acceder como si estuviera en internet.
+
+5. Seguridad de Red con Firewall (UFW) y Fail2ban
+
+	Un VPS conectado a internet recibe escaneos de bots cada pocos segundos. Es imperativo enseñar:
+
+	sudo ufw default deny incoming
+	sudo ufw default allow outgoing
+	sudo ufw allow 22/tcp       # SSH
+	sudo ufw allow 80/tcp       # HTTP
+	sudo ufw allow 443/tcp      # HTTPS
+	sudo ufw allow 9090/tcp     # Cockpit
+	sudo ufw enable
+
+	Instalación de fail2ban para bloquear IPs que intenten ataques de fuerza bruta por SSH.
+
+6. Certificados SSL/HTTPS
+
+	En local: Crear un certificado autofirmado con OpenSSL para habilitar HTTPS en Apache (a2enmod ssl).
+	En un VPS público: Explicar cómo usar Certbot / Let's Encrypt (sudo apt install certbot python3-certbot-apache) para obtener 	certificados gratuitos oficiales.
+
+7. Cómo se escala esto a una "Máquina Física" o un "VPS Real en la Nube"
+
+	El título promete escalabilidad, por lo que el cierre del curso debe explicar:
+	A la nube (VPS en AWS / DigitalOcean / Hetzner / Linode): Explicar que los comandos son 100% idénticos; lo único que cambia es que 	la IP es pública y te conectas directamente por SSH con claves criptográficas (ssh-keygen en vez de contraseñas).
+	A máquina física local (Home Server / Mini PC): Se graba la misma ISO en una memoria USB con Rufus o BalenaEtcher y se instala 	directamente en el hardware.
+	Copias de seguridad y migración: Enseñar mysqldump -u root -p --all-databases > backup.sql y empaquetar /var/www/ con tar -czvf 	web_backup.tar.gz /var/www/html.
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+paso 5: Ejercicio: Configuración de Apache en el puerto 8080
+-- Crear archivo de configuración del sitio:  
+   sudo nano /etc/apache2/sites-available/miapp-8080.conf
+
+-- Copiar el siguiente contenido en miapp-8080.conf:
+   <VirtualHost *:8080>
+       ServerAdmin webmaster@localhost
+       DocumentRoot /var/www/html/miapp
+       ErrorLog ${APACHE_LOG_DIR}/error.log
+       CustomLog ${APACHE_LOG_DIR}/access.log combined
+   </VirtualHost>
+	3. Editar archivo de puertos de Apache: sudo nano /etc/apache2/ports.conf
+	Añadir la línea: Listen 8080
+	4. Habilitar el sitio: sudo a2ensite miapp-8080.conf
+	5. Reiniciar Apache: sudo systemctl restart apache2
+	6. Verificar que Apache está escuchando en el puerto 8080: sudo ss -tuln | grep 8080
+	7. Probar acceso en el navegador: http://IP_DEL_SERVIDOR:8080
+		Notas:
+			- Este ejercicio configura Apache para servir contenido en el puerto alternativo 8080.
+			- No interfiere con los puertos estándar 80 y 443.
+			- El firewall (ufw) aún no está activo, se verá en el día 4 de seguridad.
+			- El contenido del sitio web se agregará después de confirmar la configuración.
+	8. Agregar el index.html o php de prueba.
+
+
+Guía completa: Apache con SSL, excepciones y firewall
+
+1. Generar certificado autofirmado:
+   sudo mkdir /etc/apache2/ssl
+   cd /etc/apache2/ssl
+
+   sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+   -keyout apache-selfsigned.key -out apache-selfsigned.crt
+
+   Nota: En el campo Common Name (CN) coloca la IP del servidor virtual:
+   CN = 192.168.15.22
+
+2. Crear archivo de configuración SSL (producción en 443):
+   sudo nano /etc/apache2/sites-available/ssl-intranet.conf
+
+   Contenido:
+   <VirtualHost *:443>
+       ServerAdmin webmaster@localhost
+       DocumentRoot /var/www/html
+       ServerName 192.168.15.22
+
+       SSLEngine on
+       SSLCertificateFile /etc/apache2/ssl/apache-selfsigned.crt
+       SSLCertificateKeyFile /etc/apache2/ssl/apache-selfsigned.key
+
+       ErrorLog ${APACHE_LOG_DIR}/error.log
+       CustomLog ${APACHE_LOG_DIR}/access.log combined
+   </VirtualHost>
+
+3. Crear archivo de configuración para puerto 80 con redirección y excepción:
+   sudo nano /etc/apache2/sites-available/intranet-80.conf
+
+   Contenido:
+   <VirtualHost *:80>
+       ServerName 192.168.15.22
+
+       # Redirección global de 80 a 443
+       Redirect permanent / https://192.168.15.22/
+
+       # Excepción phpMyAdmin solo para la IP del host (192.168.15.11)
+       <Location /phpmyadmin>
+           Require ip 192.168.15.11
+       </Location>
+
+       # Ejemplo para rango de IP (comentado, no se usa ahora)
+       # <Location /phpmyadmin>
+       #     Require ip 192.168.15.0/24
+       # </Location>
+   </VirtualHost>
+
+4. Editar archivo de configuración para pruebas en 8080:
+   sudo nano /etc/apache2/sites-available/miapp-8080.conf
+
+   Contenido:
+   <VirtualHost *:8080>
+       ServerAdmin webmaster@localhost
+       DocumentRoot /var/www/html/miapp
+       ServerName 192.168.15.22
+
+       # Activar SSL autofirmado
+       SSLEngine on
+       SSLCertificateFile /etc/apache2/ssl/apache-selfsigned.crt
+       SSLCertificateKeyFile /etc/apache2/ssl/apache-selfsigned.key
+
+       ErrorLog ${APACHE_LOG_DIR}/error.log
+       CustomLog ${APACHE_LOG_DIR}/access.log combined
+   </VirtualHost>
+
+5. Deshabilitar el sitio por defecto de Apache:
+   sudo a2dissite 000-default.conf
+
+6. Habilitar módulos y sitios personalizados:
+   sudo a2enmod ssl
+   sudo a2ensite ssl-intranet.conf
+   sudo a2ensite intranet-80.conf
+   sudo a2ensite miapp-8080.conf
+
+7. Recargar Apache:
+   sudo systemctl reload apache2
+
+   crear un programa que se ejecute en el puerto 3030
+   se va a llamar HDV.php y debe salir a la primera.
+   añadirle una base de datos profesional que guarde hojas de vida donde se almacenen los datos personales y esten encriptados 
+
+8. Desactivar IPv6 en UFW (antes de agregar reglas):
+   sudo nano /etc/default/ufw
+   # Cambiar la línea:
+   IPV6=yes
+   # Por:
+   IPV6=no
+
+   Guardar y salir, luego reiniciar UFW:
+   sudo systemctl restart ufw
+   sudo ufw enable
+
+   Verificar:
+   sudo ufw status verbose
+   # Ahora solo se gestionan reglas IPv4.
+
+9. Configurar firewall con ufw (orden lógico: primero permisos, luego bloqueos):
+
+   # Permitir solo la IP del host (192.168.15.11) en 80
+   sudo ufw allow from 192.168.15.11 to any port 80 proto tcp
+
+   # Ejemplo para rango de IP (comentado, no se usa ahora)
+   # sudo ufw allow from 192.168.15.0/24 to any port 80 proto tcp
+
+   # Mantener producción en 443 abierto
+   sudo ufw allow 443/tcp
+
+   # Mantener pruebas en 8080 abierto
+   sudo ufw allow 8080/tcp
+
+   # Mantener Cockpit en 9090 solo para tu IP
+   sudo ufw allow from 192.168.15.11 to any port 9090 proto tcp
+
+   # Bloquear puerto 80 globalmente
+   sudo ufw deny 80/tcp
+
+   # Bloquear puerto 9090 globalmente
+   sudo ufw deny 9090/tcp
+
+10. Verificar acceso:
+   - Habiliarlo: sudo ufw enable
+   - Producción: https://192.168.15.22/
+   - phpMyAdmin: http://192.168.15.22/phpmyadmin (solo desde 192.168.15.11)
+   - Pruebas: https://192.168.15.22:8080/
+   - Cockpit: http://192.168.15.22:9090 (solo desde 192.168.15.11)
+
+---
+
+📘 Nota aclaratoria:
+- Si el archivo `miapp-8080.conf` **no existe**, debes crearlo y habilitarlo con `a2ensite miapp-8080.conf`.  
+- Si el archivo **ya existe y está habilitado**, al ejecutar `a2ensite miapp-8080.conf` Apache mostrará una advertencia indicando que el sitio ya está activo.  
+- En ese caso, basta con **editar el archivo y recargar Apache** (`systemctl reload apache2`) para que lea las nuevas instrucciones.  
+- Esto enseña a los estudiantes que el flujo natural es: *crear → habilitar → editar → recargar*.  
+
+
+Ejercicio: Backup y restauración de configuración de UFW (solo desde el servidor vía SSH o Cockpit)
+
+1. Respaldar reglas en un archivo legible:
+   sudo ufw status verbose > /home/usuario/ufw-backup.txt
+
+   Explicación:
+   - Se genera un archivo ufw-backup.txt en el home del usuario conectado por SSH.
+   - Este archivo puede descargarse luego si se desea, pero la práctica es hacerlo dentro del servidor.
+
+2. Respaldar archivos internos de reglas:
+   sudo cp /etc/ufw/user.rules /home/usuario/user.rules.backup
+   sudo cp /etc/ufw/user6.rules /home/usuario/user6.rules.backup
+
+   Explicación:
+   - Se guardan copias en el home del usuario.
+   - Esto permite restaurar fácilmente si el servidor se daña.
+
+3. Restaurar reglas desde backup:
+   - Copiar los archivos de respaldo a su ubicación original:
+     sudo cp /home/usuario/user.rules.backup /etc/ufw/user.rules
+     sudo cp /home/usuario/user6.rules.backup /etc/ufw/user6.rules
+
+   - Reiniciar UFW para aplicar reglas:
+     sudo systemctl restart ufw
+
+4. Restaurar desde archivo legible:
+   - Revisar ufw-backup.txt dentro del servidor.
+   - Aplicar reglas manualmente con:
+     sudo ufw allow ...
+     sudo ufw deny ...
+
+Notas de seguridad:
+- El respaldo y restauración se hace **dentro del servidor**, nunca desde afuera.
+- Los estudiantes deben conectarse por SSH o usar Cockpit para realizar estas tareas.
+- Esto refuerza la práctica de administración remota segura.
+- Si el servidor se daña, basta con restaurar los archivos de reglas respaldados en el home.
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+Módulo 1: Virtualización y Arquitectura de Red
+  1.1 ¿Qué es un VPS, un Servidor Bare-Metal y una Pila LAMP?
+  1.2 Creación de la VM en VirtualBox 7 (Hardware, RAM, Almacenamiento VDI dinámico).
+  1.3 Arquitectura de Red: NAT vs Host-Only vs Adaptador Puente (Bridged).
+  1.4 Instalación limpia de Ubuntu Server 24.04 LTS (sin instalación desatendida).
+  1.5 Configuración estricta de Netplan (YAML) y diagnóstico de red (ip add, ping).
+
+Módulo 2: Despliegue de la Pila LAMP
+  2.1 Actualización del sistema y gestión de paquetes con APT.
+  2.2 Instalación y gestión de Apache2 con systemd.
+  2.3 Instalación de PHP y librerías clave para CMS modernos.
+  2.4 Instalación de MySQL Server y endurecimiento con mysql_secure_installation.
+  2.5 Instalación y configuración de phpMyAdmin con Apache.
+
+Módulo 3: Herramientas de Gestión Remota
+  3.1 Acceso seguro por SSH y SFTP con FileZilla (Puerto 22).
+  3.2 Panel visual del sistema con Cockpit (Puerto 9090).
+  3.3 Gestión de usuarios, grupos y permisos correctos de directorios (www-data).
+
+Módulo 4: Proyecto Práctico - Despliegue de WordPress / Joomla
+  4.1 Creación de base de datos y usuario dedicado en MySQL.
+  4.2 Creación de Virtual Hosts en Apache (/etc/apache2/sites-available/).
+  4.3 Mapeo de nombres de dominio en el archivo 'hosts' de Windows.
+  4.4 Asistente web de instalación del CMS y pruebas de funcionamiento.
+
+Módulo 5: Seguridad, Mantenimiento y Escalado a Producción
+  5.1 Configuración del Firewall UFW y protección con Fail2ban.
+  5.2 Cifrado con certificados SSL/HTTPS (OpenSSL en local / Let's Encrypt en VPS).
+  5.3 Estrategia de respaldos: mysqldump y rsync/tar.
+  5.4 Cómo migrar este laboratorio a un VPS real (DigitalOcean / AWS / Hetzner) o a un servidor físico.
+
+------------------------------------------------------------------------------------------------------------------------------------------

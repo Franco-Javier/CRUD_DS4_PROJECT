@@ -11,7 +11,15 @@ namespace ultimo_intento
             var builder = WebApplication.CreateBuilder(args);
 
             builder.WebHost.UseUrls("http://0.0.0.0:5000");
+            builder.WebHost.ConfigureKestrel(options =>
+            {
+                options.ListenAnyIP(5000); 
+            });
+            // Conexxion en red desde diferentes equipos
 
+            builder.WebHost.UseUrls(
+                "http://0.0.0.0:5000"
+            );
             // Habilitar CORS para clientes web
             builder.Services.AddCors(options =>
             {

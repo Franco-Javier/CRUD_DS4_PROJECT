@@ -19,7 +19,7 @@ public class PeopleController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Person>>> GetPeople()
     {
-        var lista = await _context.People
+        var lista = await _context.Personas
             .OrderBy(p => p.Id)
             .ToListAsync();
         return Ok(lista);
@@ -29,7 +29,7 @@ public class PeopleController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<Person>> CreatePerson([FromBody] Person person)
     {
-        _context.People.Add(person);
+        _context.Personas.Add(person);
         await _context.SaveChangesAsync();
         return CreatedAtAction(nameof(GetPeople), new { id = person.Id }, person);
     }
@@ -40,7 +40,7 @@ public class PeopleController : ControllerBase
     {
         if (id != person.Id) return BadRequest("El ID no coincide.");
 
-        var existente = await _context.People.FirstOrDefaultAsync(p => p.Id == id);
+        var existente = await _context.Personas.FirstOrDefaultAsync(p => p.Id == id);
         if (existente == null) return NotFound();
 
         existente.Name = person.Name;
@@ -54,10 +54,10 @@ public class PeopleController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeletePerson(int id)
     {
-        var persona = await _context.People.FirstOrDefaultAsync(p => p.Id == id);
+        var persona = await _context.Personas.FirstOrDefaultAsync(p => p.Id == id);
         if (persona == null) return NotFound();
 
-        _context.People.Remove(persona);
+        _context.Personas.Remove(persona);
         await _context.SaveChangesAsync();
         return NoContent();
     }

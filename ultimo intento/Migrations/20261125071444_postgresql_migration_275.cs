@@ -15,7 +15,7 @@ namespace ultimo_intento.Migrations
                 name: "public");
 
             migrationBuilder.CreateTable(
-                name: "People",
+                name: "Personas",
                 schema: "public",
                 columns: table => new
                 {
@@ -34,7 +34,7 @@ namespace ultimo_intento.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "People",
+                name: "Personas",
                 schema: "public");
         }
     }

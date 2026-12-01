@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ultimo_intento.Models
 {
-    [Table("People", Schema = "public")]
+    [Table("Personas", Schema = "public")]
     public class Person
     {
 

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ultimo intento")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c249ddb860ee98fa916b33eaf73f89f9fc8cb31a")]
 [assembly: System.Reflection.AssemblyProductAttribute("ultimo intento")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ultimo intento")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

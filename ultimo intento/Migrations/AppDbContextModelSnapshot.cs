@@ -39,7 +39,7 @@ namespace ultimo_intento.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("People", "public");
+                    b.ToTable("Personas", "public");
                 });
 #pragma warning restore 612, 618
         }
