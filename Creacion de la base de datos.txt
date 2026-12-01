@@ -1,0 +1,37 @@
+usuario en postgre por defecto 
+postgre
+contraseña: 12345
+-- Database: CRUD_DS4_Joseph
+
+-- DROP DATABASE IF EXISTS "CRUD_DS4_Joseph";
+
+CREATE DATABASE "CRUD_DS4_Joseph"
+    WITH
+    OWNER = postgres
+    ENCODING = 'UTF8'
+    LC_COLLATE = 'Spanish_Panama.1252'
+    LC_CTYPE = 'Spanish_Panama.1252'
+    LOCALE_PROVIDER = 'libc'
+    TABLESPACE = pg_default
+    CONNECTION LIMIT = -1
+    IS_TEMPLATE = False;
+
+CREATE TABLE public."Personas" (
+    "Id" INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    "Name" VARCHAR(100) NOT NULL,
+    "Age" INT NOT NULL
+);
+
+-- 4. Inserciones iniciales
+INSERT INTO public."Personas" ("Name", "Age")
+VALUES ('Ana', 20), ('Luis', 25), ('Maria', 22);
+
+INSERT INTO public."Personas" ("Name", "Age")
+VALUES ('Hector', 32), ('Bruno', 56), ('Katiusha', 24);
+
+INSERT INTO public."Personas" ("Name", "Age") 
+VALUES ('Carlos', 30);
+
+-- 5. Verificación
+SELECT "Id", "Name", "Age" FROM public."Personas" ORDER BY "Id";
+select * from Personas
