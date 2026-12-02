@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "personas": {
+      "command": "C:\\Users\\lobin\\OneDrive\\Documentos\\CRUD_DS4_PROJECT\\McpPersonas\\bin\\Debug\\net10.0\\McpPersonas.exe",
+      "env": {
+        "NODO_WINDOWS": "http://10.207.4.181:5000/"
+      },
+      "timeout": 30000,
+      "trust": false
+    }
+  }
+}
