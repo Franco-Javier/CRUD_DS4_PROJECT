@@ -223,3 +223,5 @@ D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor\obj\Debug\net10.0\refint\Pruebabla
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor\obj\Debug\net10.0\Pruebablazor.pdb
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor\obj\Debug\net10.0\Pruebablazor.genruntimeconfig.cache
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor\obj\Debug\net10.0\ref\Pruebablazor.dll
+D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor\obj\Debug\net10.0\compressed\cif0l3xerm-{0}-en0uypjqyh-en0uypjqyh.gz
+D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor\obj\Debug\net10.0\compressed\zbi9i1uibs-{0}-l6v5q5bcs0-l6v5q5bcs0.gz

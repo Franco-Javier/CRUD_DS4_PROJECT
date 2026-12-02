@@ -5,7 +5,7 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
   "mainAssemblyName": "Pruebablazor.Client",
   "applicationEnvironment": "Development",
   "resources": {
-    "hash": "sha256-OUBvk0SXblhmxX/4rWT4QpbpwAN1MG+y9QSuV5z6iyc=",
+    "hash": "sha256-y6Djv5K6TyWAgW7lQC6t/t8nd+W6L+ef0sy3jja4Gzw=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.6ilbvndvcf.js"
@@ -1242,16 +1242,16 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "Pruebablazor.Client.wasm",
-        "name": "Pruebablazor.Client.lfvtp21n5u.wasm",
-        "hash": "sha256-YRX/NXiwMxAbPjyvJgpen/C7+auRZmSe0nx8PJ4W+34=",
+        "name": "Pruebablazor.Client.8wf07ocl54.wasm",
+        "hash": "sha256-iOh3DGSelQ3x+gJS0U8BPqtiZOYXeWY/Pvcm27fmWTI=",
         "cache": "force-cache"
       }
     ],
     "pdb": [
       {
         "virtualPath": "Pruebablazor.Client.pdb",
-        "name": "Pruebablazor.Client.xw5fau1ydb.pdb",
-        "hash": "sha256-TyKpVxxgjGnluMiJBFwDNWEroFhypybH/rEqxvjkVvM=",
+        "name": "Pruebablazor.Client.cwi13xmxtf.pdb",
+        "hash": "sha256-FEN4Qy2aHAfGDEolphImh82o719NIGepbFYIbYctxAw=",
         "cache": "force-cache"
       }
     ],

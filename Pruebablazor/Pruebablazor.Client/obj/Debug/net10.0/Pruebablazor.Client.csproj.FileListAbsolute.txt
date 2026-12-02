@@ -1502,11 +1502,7 @@ D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\bin\Debug\net10.0\wwwroot\_
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\bin\Debug\net10.0\wwwroot\_framework\icudt_EFIGS.tptq2av103.dat.gz
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\bin\Debug\net10.0\wwwroot\_framework\icudt_no_CJK.lfu7j35m59.dat.gz
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\bin\Debug\net10.0\wwwroot\_framework\Microsoft.DotNet.HotReload.WebAssembly.Browser.clic0jpidy.wasm.gz
-D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\bin\Debug\net10.0\wwwroot\_framework\Pruebablazor.Client.lfvtp21n5u.wasm
-D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\bin\Debug\net10.0\wwwroot\_framework\Pruebablazor.Client.xw5fau1ydb.pdb
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\bin\Debug\net10.0\wwwroot\_framework\dotnet.js
-D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\bin\Debug\net10.0\wwwroot\_framework\Pruebablazor.Client.lfvtp21n5u.wasm.gz
-D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\bin\Debug\net10.0\wwwroot\_framework\Pruebablazor.Client.xw5fau1ydb.pdb.gz
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\bin\Debug\net10.0\wwwroot\_framework\dotnet.js.gz
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\bin\Debug\net10.0\Pruebablazor.Client.staticwebassets.runtime.json
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\bin\Debug\net10.0\Pruebablazor.Client.staticwebassets.endpoints.json
@@ -2155,9 +2151,6 @@ D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\compresse
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\compressed\c2woawff7p-{0}-tptq2av103-tptq2av103.gz
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\compressed\dj89v2isbp-{0}-lfu7j35m59-lfu7j35m59.gz
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\compressed\zt3g8rudf5-{0}-clic0jpidy-clic0jpidy.gz
-D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\compressed\2lk0dom3iv-{0}-lfvtp21n5u-lfvtp21n5u.gz
-D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\compressed\kr3b8wbm38-{0}-xw5fau1ydb-xw5fau1ydb.gz
-D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\compressed\0xrgl4u2kw-{0}-xmkpwrbt9q-xmkpwrbt9q.gz
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\compressed\z5iukc32r3-{0}-tswichycbp-tswichycbp.gz
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\compressed\onor04z39z-{0}-tswichycbp-tswichycbp.gz
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\staticwebassets.build.json
@@ -2171,3 +2164,10 @@ D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\Pruebabla
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\refint\Pruebablazor.Client.dll
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\Pruebablazor.Client.pdb
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\ref\Pruebablazor.Client.dll
+D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\bin\Debug\net10.0\wwwroot\_framework\Pruebablazor.Client.8wf07ocl54.wasm
+D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\bin\Debug\net10.0\wwwroot\_framework\Pruebablazor.Client.cwi13xmxtf.pdb
+D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\bin\Debug\net10.0\wwwroot\_framework\Pruebablazor.Client.8wf07ocl54.wasm.gz
+D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\bin\Debug\net10.0\wwwroot\_framework\Pruebablazor.Client.cwi13xmxtf.pdb.gz
+D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\compressed\2lk0dom3iv-{0}-8wf07ocl54-8wf07ocl54.gz
+D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\compressed\kr3b8wbm38-{0}-cwi13xmxtf-cwi13xmxtf.gz
+D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\compressed\0xrgl4u2kw-{0}-uae2o8ykhi-uae2o8ykhi.gz

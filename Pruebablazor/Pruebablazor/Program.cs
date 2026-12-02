@@ -1,4 +1,3 @@
-using Pruebablazor.Client.Pages;
 using Pruebablazor.Components;
 
 namespace Pruebablazor

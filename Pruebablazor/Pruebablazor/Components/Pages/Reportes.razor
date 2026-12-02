@@ -1,0 +1,247 @@
+﻿@page "/reportes"
+@using Pruebablazor.Components.Models
+@rendermode InteractiveServer
+@implements IAsyncDisposable
+@inject HttpClient Http
+@inject IJSRuntime JS
+
+<PageTitle>Reportes de Personas</PageTitle>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Generador de Reportes</h2>
+        <a href="/" class="btn btn-outline-secondary">← Volver a Gestión</a>
+    </div>
+
+    <!-- Selector de Nodo Backend -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-6">
+                    <label for="selectorServidorReporte" class="form-label fw-bold">Origen de Datos (Nodo Backend):</label>
+                    <select id="selectorServidorReporte" class="form-select" @bind="_urlActiva" @bind:after="CargarDatosAsync">
+                        @foreach (var srv in _servidores)
+                        {
+                            <option value="@srv.Value">@srv.Key (@srv.Value)</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-6 d-flex gap-2 justify-content-md-end flex-wrap">
+                    <button class="btn btn-secondary" @onclick="CargarDatosAsync" disabled="@_cargando">
+                        Actualizar Vista Previa
+                    </button>
+                    <button class="btn btn-danger" @onclick="DescargarPdfAsync" disabled="@(_personas.Count == 0 || _moduloJs is null || _generandoPdf)">
+                        @(_generandoPdf ? "Generando PDF..." : "Descargar PDF (Tabla)")
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alerta de Estado -->
+    @if (!string.IsNullOrEmpty(_mensajeError))
+    {
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <strong>Aviso:</strong> @_mensajeError
+            <button type="button" class="btn-close" @onclick="() => _mensajeError = string.Empty"></button>
+        </div>
+    }
+
+    <!-- Tarjetas de Resumen del Reporte -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card text-bg-light shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-subtitle text-muted">Total de Registros</h6>
+                    <h3 class="card-title mb-0">@_personas.Count</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-bg-light shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-subtitle text-muted">Edad Promedio</h6>
+                    <h3 class="card-title mb-0">
+                        @(_personas.Count > 0 ? _personas.Average(p => p.Age).ToString("F1") : "0.0") años
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-bg-light shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-subtitle text-muted">Nodo Consultado</h6>
+                    <p class="card-title fw-bold mb-0 text-truncate">@ObtenerNombreNodo()</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vista Previa en Formato de Tabla -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <span class="fw-semibold">Vista Previa del Reporte Tabular</span>
+            <small>Generado: @DateTime.Now.ToString("dd/MM/yyyy HH:mm")</small>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover table-bordered align-middle mb-0">
+                <thead class="table-secondary">
+                    <tr>
+                        <th class="text-center" style="width: 90px;">ID</th>
+                        <th>Nombre Completo</th>
+                        <th class="text-center" style="width: 140px;">Edad (años)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (_cargando)
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center py-4">Obteniendo datos desde @_urlActiva...</td>
+                        </tr>
+                    }
+                    else if (_personas.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center py-4 text-muted">No hay datos para exportar en este servidor.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var p in _personas)
+                        {
+                            <tr>
+                                <td class="text-center fw-semibold">@p.Id</td>
+                                <td>@p.Name</td>
+                                <td class="text-center">@p.Age</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+                @if (_personas.Count > 0)
+                {
+                    <tfoot class="table-light fw-bold">
+                        <tr>
+                            <td colspan="2" class="text-end">Total de registros / Edad promedio:</td>
+                            <td class="text-center">@_personas.Count reg. / @_personas.Average(p => p.Age).ToString("F1")</td>
+                        </tr>
+                    </tfoot>
+                }
+            </table>
+        </div>
+    </div>
+</div>
+
+@code {
+    private readonly Dictionary<string, string> _servidores = new()
+    {
+        { "Servidor Windows", "http://localhost:5000/" },
+        { "Servidor Linux",   "http://192.168.1.20:5000/" }
+    };
+
+    private string _urlActiva = "http://localhost:5000/";
+    private List<PersonDto> _personas = new();
+    private string _mensajeError = string.Empty;
+    private bool _cargando = false;
+    private bool _generandoPdf = false;
+    private IJSObjectReference? _moduloJs;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await CargarDatosAsync();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                _moduloJs = await JS.InvokeAsync<IJSObjectReference>(
+                    "import", "./Components/Pages/Reportes.razor.js");
+                StateHasChanged();
+            }
+            catch (Exception ex)
+            {
+                _mensajeError = $"No se pudo cargar el módulo JS de descarga: {ex.Message}";
+                StateHasChanged();
+            }
+        }
+    }
+
+    private async Task CargarDatosAsync()
+    {
+        _cargando = true;
+        _mensajeError = string.Empty;
+
+        try
+        {
+            var resultado = await Http.GetFromJsonAsync<List<PersonDto>>($"{_urlActiva}api/people");
+            _personas = resultado ?? new List<PersonDto>();
+        }
+        catch (Exception ex)
+        {
+            _personas.Clear();
+            _mensajeError = $"Error conectando a {_urlActiva}: {ex.Message}";
+        }
+        finally
+        {
+            _cargando = false;
+        }
+    }
+
+    private async Task DescargarPdfAsync()
+    {
+        if (_moduloJs is null || _personas.Count == 0) return;
+
+        _generandoPdf = true;
+        _mensajeError = string.Empty;
+
+        try
+        {
+            var datosReporte = new
+            {
+                nombreArchivo = $"Reporte_Personas_{DateTime.Now:yyyyMMdd_HHmm}.pdf",
+                nodo = ObtenerNombreNodo(),
+                endpoint = _urlActiva,
+                fechaGeneracion = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"),
+                totalRegistros = _personas.Count,
+                edadPromedio = _personas.Average(p => p.Age).ToString("F1"),
+                registros = _personas.Select(p => new
+                {
+                    id = p.Id,
+                    name = p.Name,
+                    age = p.Age
+                }).ToList()
+            };
+
+            await _moduloJs.InvokeVoidAsync("descargarPdfTabla", datosReporte);
+        }
+        catch (Exception ex)
+        {
+            _mensajeError = $"Error al generar el PDF: {ex.Message}";
+        }
+        finally
+        {
+            _generandoPdf = false;
+        }
+    }
+
+    private string ObtenerNombreNodo()
+    {
+        return _servidores.FirstOrDefault(x => x.Value == _urlActiva).Key ?? _urlActiva;
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_moduloJs is not null)
+        {
+            try
+            {
+                await _moduloJs.DisposeAsync();
+            }
+            catch
+            {
+            }
+        }
+    }
+}

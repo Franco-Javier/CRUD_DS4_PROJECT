@@ -7,3 +7,8 @@ D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\staticweb
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\staticwebassets.build.json
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\staticwebassets.build.json
 D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\staticwebassets.build.json
+D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\staticwebassets.build.json
+D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\staticwebassets.build.json
+D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\staticwebassets.build.json
+D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\staticwebassets.build.json
+D:\CRUD_DS4_PROJECT\Pruebablazor\Pruebablazor.Client\obj\Debug\net10.0\staticwebassets.build.json

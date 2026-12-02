@@ -3,12 +3,8 @@
   "WorkspaceRootPath": "D:\\CRUD_DS4_PROJECT\\ultimo intento\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{27F99D31-8614-354F-7BF7-3B361F0541D8}|ultimo intento.csproj|d:\\crud_ds4_project\\ultimo intento\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{27F99D31-8614-354F-7BF7-3B361F0541D8}|ultimo intento.csproj|solutionrelative:properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{27F99D31-8614-354F-7BF7-3B361F0541D8}|ultimo intento.csproj|d:\\crud_ds4_project\\ultimo intento\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{27F99D31-8614-354F-7BF7-3B361F0541D8}|ultimo intento.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+      "AbsoluteMoniker": "D:0:0:{27F99D31-8614-354F-7BF7-3B361F0541D8}|ultimo intento.csproj|d:\\crud_ds4_project\\ultimo intento\\models\\person.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{27F99D31-8614-354F-7BF7-3B361F0541D8}|ultimo intento.csproj|solutionrelative:models\\person.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{27F99D31-8614-354F-7BF7-3B361F0541D8}|ultimo intento.csproj|d:\\crud_ds4_project\\ultimo intento\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -23,26 +19,6 @@
       "RelativeMoniker": "D:0:0:{27F99D31-8614-354F-7BF7-3B361F0541D8}|ultimo intento.csproj|solutionrelative:ultimo intento.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{27F99D31-8614-354F-7BF7-3B361F0541D8}|ultimo intento.csproj|d:\\crud_ds4_project\\ultimo intento\\dotnet-tools.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{27F99D31-8614-354F-7BF7-3B361F0541D8}|ultimo intento.csproj|solutionrelative:dotnet-tools.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{27F99D31-8614-354F-7BF7-3B361F0541D8}|ultimo intento.csproj|d:\\crud_ds4_project\\ultimo intento\\models\\person.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{27F99D31-8614-354F-7BF7-3B361F0541D8}|ultimo intento.csproj|solutionrelative:models\\person.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{27F99D31-8614-354F-7BF7-3B361F0541D8}|ultimo intento.csproj|d:\\crud_ds4_project\\ultimo intento\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{27F99D31-8614-354F-7BF7-3B361F0541D8}|ultimo intento.csproj|solutionrelative:data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{27F99D31-8614-354F-7BF7-3B361F0541D8}|ultimo intento.csproj|d:\\crud_ds4_project\\ultimo intento\\migrations\\appdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{27F99D31-8614-354F-7BF7-3B361F0541D8}|ultimo intento.csproj|solutionrelative:migrations\\appdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{27F99D31-8614-354F-7BF7-3B361F0541D8}|ultimo intento.csproj|d:\\crud_ds4_project\\ultimo intento\\migrations\\20261125071444_postgresql_migration_275.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{27F99D31-8614-354F-7BF7-3B361F0541D8}|ultimo intento.csproj|solutionrelative:migrations\\20261125071444_postgresql_migration_275.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\PC\\AppData\\Local\\SourceServer\\39188234c1774cb744e65ce12dd5068b5d3827f4575122bb512c798b829c577d\\ultimo intento\\Controllers\\PeopleController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -53,7 +29,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 13,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Bookmark",
@@ -85,49 +61,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "20261125071444_postgresql_migration_275.cs",
-              "DocumentMoniker": "D:\\CRUD_DS4_PROJECT\\ultimo intento\\Migrations\\20261125071444_postgresql_migration_275.cs",
-              "RelativeDocumentMoniker": "Migrations\\20261125071444_postgresql_migration_275.cs",
-              "ToolTip": "D:\\CRUD_DS4_PROJECT\\ultimo intento\\Migrations\\20261125071444_postgresql_migration_275.cs",
-              "RelativeToolTip": "Migrations\\20261125071444_postgresql_migration_275.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAAfAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T17:41:42.491Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "D:\\CRUD_DS4_PROJECT\\ultimo intento\\appsettings.json",
-              "RelativeDocumentMoniker": "appsettings.json",
-              "ToolTip": "D:\\CRUD_DS4_PROJECT\\ultimo intento\\appsettings.json",
-              "RelativeToolTip": "appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-11-30T22:06:09.472Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "AppDbContext.cs",
-              "DocumentMoniker": "D:\\CRUD_DS4_PROJECT\\ultimo intento\\Data\\AppDbContext.cs",
-              "RelativeDocumentMoniker": "Data\\AppDbContext.cs",
-              "ToolTip": "D:\\CRUD_DS4_PROJECT\\ultimo intento\\Data\\AppDbContext.cs",
-              "RelativeToolTip": "Data\\AppDbContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-25T06:59:36.684Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 0,
               "Title": "Person.cs",
               "DocumentMoniker": "D:\\CRUD_DS4_PROJECT\\ultimo intento\\Models\\Person.cs",
               "RelativeDocumentMoniker": "Models\\Person.cs",
@@ -141,7 +75,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 2,
               "Title": "PeopleController.cs",
               "DocumentMoniker": "D:\\CRUD_DS4_PROJECT\\ultimo intento\\Controllers\\PeopleController.cs",
               "RelativeDocumentMoniker": "Controllers\\PeopleController.cs",
@@ -150,12 +84,11 @@
               "ViewState": "AgIAAAQAAAAAAAAAAAD4vzsAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-25T06:55:22.416Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\CRUD_DS4_PROJECT\\ultimo intento\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
@@ -164,54 +97,11 @@
               "ViewState": "AgIAAAYAAAAAAAAAAAAnwBgAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-25T07:04:18.394Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "launchSettings.json",
-              "DocumentMoniker": "D:\\CRUD_DS4_PROJECT\\ultimo intento\\Properties\\launchSettings.json",
-              "RelativeDocumentMoniker": "Properties\\launchSettings.json",
-              "ToolTip": "D:\\CRUD_DS4_PROJECT\\ultimo intento\\Properties\\launchSettings.json",
-              "RelativeToolTip": "Properties\\launchSettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-11-30T22:37:36.198Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "AppDbContextModelSnapshot.cs",
-              "DocumentMoniker": "D:\\CRUD_DS4_PROJECT\\ultimo intento\\Migrations\\AppDbContextModelSnapshot.cs",
-              "RelativeDocumentMoniker": "Migrations\\AppDbContextModelSnapshot.cs",
-              "ToolTip": "D:\\CRUD_DS4_PROJECT\\ultimo intento\\Migrations\\AppDbContextModelSnapshot.cs",
-              "RelativeToolTip": "Migrations\\AppDbContextModelSnapshot.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACkAAAAnAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T17:42:26.142Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "dotnet-tools.json",
-              "DocumentMoniker": "D:\\CRUD_DS4_PROJECT\\ultimo intento\\dotnet-tools.json",
-              "RelativeDocumentMoniker": "dotnet-tools.json",
-              "ToolTip": "D:\\CRUD_DS4_PROJECT\\ultimo intento\\dotnet-tools.json",
-              "RelativeToolTip": "dotnet-tools.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-11-30T22:06:13.21Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 3,
               "Title": "ultimo intento.http",
               "DocumentMoniker": "D:\\CRUD_DS4_PROJECT\\ultimo intento\\ultimo intento.http",
               "RelativeDocumentMoniker": "ultimo intento.http",
@@ -220,19 +110,17 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
               "WhenOpened": "2026-12-01T16:39:03.307Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 4,
               "Title": "PeopleController.cs",
               "DocumentMoniker": "C:\\Users\\PC\\AppData\\Local\\SourceServer\\39188234c1774cb744e65ce12dd5068b5d3827f4575122bb512c798b829c577d\\ultimo intento\\Controllers\\PeopleController.cs",
               "ToolTip": "C:\\Users\\PC\\AppData\\Local\\SourceServer\\39188234c1774cb744e65ce12dd5068b5d3827f4575122bb512c798b829c577d\\ultimo intento\\Controllers\\PeopleController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-01T17:39:08.514Z",
-              "EditorCaption": "",
               "OwnerCaption": "PeopleController.cs"
             }
           ]
